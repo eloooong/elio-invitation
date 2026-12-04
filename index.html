@@ -19,15 +19,15 @@
       // EDIT YOUR EVENT HERE. Use explicit UTC+8 offsets for all Manila dates.
       const CONFIG = {
         child: "Elio Rayne",
-        start: "2026-12-22T15:00:00+08:00",
+        start: "2026-12-22T15:30:00+08:00",
         end: "2026-12-22T18:00:00+08:00",
-        venue: "Kidzoona - SM City Laoag",
+        venue: "Jollibee - Laoag Centro",
         address:
-          "Airport Road, Brgy No. 51-B, Nangalisan West, Laoag City, Ilocos Norte",
+          "Brgy. 16 San Jacinto cor. Nolasco St., F.R. Castro Avenue, Laoag City, Ilocos Norte",
         dress: "Khaki, greens and animal prints. Come dressed as an explorer.",
         gifts:
           "Your company is the best gift. Please don't feel you need to bring anything.",
-        rsvpBy: "2026-12-22T11:59:00+08:00",
+        rsvpBy: "2026-12-05T11:59:00+08:00",
         hostPasscode: "safari-demo",
         welcome:
           "Come celebrate his first trip around the sun with a little safari. Explorers of every size are welcome.",
@@ -4543,7 +4543,7 @@
             </svg>
           </button>
           <div class="ring-readout">
-            <strong id="month-name">Month 1</strong
+            <strong id="month-name">Month 0</strong
             ><span id="month-position">1 of 12</span>
           </div>
           <button class="circle-btn" id="next-month" aria-label="Next month">
@@ -4708,7 +4708,7 @@
             <iframe
               class="venue-map"
               title="Google Map of the party venue"
-              src="https://www.google.com/maps?q=18.1881944444,120.5865&amp;t=k&amp;z=16&amp;output=embed"
+              src="https://www.google.com/maps?q=Jollibee%20Laoag%20Centro&amp;t=k&amp;z=17&amp;output=embed"
               width="480"
               height="340"
               loading="lazy"
@@ -4721,7 +4721,7 @@
               <div class="button-row">
                 <a
                   id="maps-link"
-                  href="https://www.google.com/maps/search/?api=1&amp;query=18.1881944444%2C120.5865"
+                  href="https://maps.app.goo.gl/tXQrMeqGtPjG6Pp59"
                   class="btn green"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -6094,7 +6094,8 @@
         card.type = "button";
         card.setAttribute(
           "aria-label",
-          (i === 11 ? "One year" : "Month " + (i + 1)) +
+          "Month " +
+            i +
             (CONFIG.captions[i] ? ": " + CONFIG.captions[i] : ""),
         );
         card.style.transform =
@@ -6111,7 +6112,7 @@
         dot.type = "button";
         dot.setAttribute(
           "aria-label",
-          "Show " + (i === 11 ? "one year" : "month " + (i + 1)),
+          "Show month " + i,
         );
         dot.addEventListener("click", () => goTo(i));
         $("#ring-dots").append(dot);
@@ -6120,25 +6121,23 @@
       function updateMonthCard(card, i) {
         card.setAttribute(
           "aria-label",
-          (i === 11 ? "One year" : "Month " + (i + 1)) +
+          "Month " +
+            i +
             (CONFIG.captions[i] ? ": " + CONFIG.captions[i] : ""),
         );
         const frame = el("div", "photo-placeholder");
         if (CONFIG.photos[i]) {
           const img = el("img");
           img.src = CONFIG.photos[i];
-          img.alt = CONFIG.child + " at " + (i + 1) + " month" + (i ? "s" : "");
+          img.alt =
+            CONFIG.child + " at " + i + " month" + (i === 1 ? "" : "s");
           img.draggable = false;
           img.loading = "lazy";
           frame.append(img);
         } else {
           frame.append(
-            el("b", "", i === 11 ? "1!" : String(i + 1)),
-            el(
-              "span",
-              "label",
-              i === 11 ? "A whole year of love" : "A little moment to treasure",
-            ),
+            el("b", "", String(i)),
+            el("span", "label", "A little moment to treasure"),
           );
         }
         card.replaceChildren(
@@ -6146,10 +6145,7 @@
           el(
             "span",
             "month-caption",
-            CONFIG.captions[i] ||
-              (i === 11
-                ? "Our greatest little adventure"
-                : "Month " + String(i + 1).padStart(2, "0")),
+            CONFIG.captions[i] || "Month " + String(i).padStart(2, "0"),
           ),
         );
       }
@@ -6183,10 +6179,7 @@
         $("#journal-caption").hidden = !caption;
         if (active !== currentMonth) {
           currentMonth = active;
-          put(
-            "#month-name",
-            active === 11 ? "One year" : "Month " + (active + 1),
-          );
+          put("#month-name", "Month " + active);
           put("#month-position", active + 1 + " of 12");
           dots.forEach((d, i) =>
             d.setAttribute("aria-current", String(i === active)),
@@ -6200,13 +6193,7 @@
         pausedUntil = performance.now() + 6000;
         put(
           "#ring-announcement",
-          wrap(index) === 11
-            ? "One year. 12 of 12."
-            : "Month " +
-                (wrap(index) + 1) +
-                ". " +
-                (wrap(index) + 1) +
-                " of 12.",
+          "Month " + wrap(index) + ". " + (wrap(index) + 1) + " of 12.",
         );
         if (motionPaused || motionQuery.matches) {
           angle = target;
@@ -6506,11 +6493,7 @@
         photoTrigger = null;
       function drawFullPhoto() {
         const hero = photoIndex === -1;
-        const label = hero
-          ? CONFIG.child
-          : photoIndex === 11
-            ? "One whole year"
-            : "Month " + (photoIndex + 1);
+        const label = hero ? CONFIG.child : "Month " + photoIndex;
         put("#photo-title", label);
         put(
           "#photo-caption",
@@ -6519,9 +6502,9 @@
             : CONFIG.captions[photoIndex] ||
                 CONFIG.child +
                   " at " +
-                  (photoIndex + 1) +
+                  photoIndex +
                   " month" +
-                  (photoIndex ? "s" : ""),
+                  (photoIndex === 1 ? "" : "s"),
         );
         $("#photo-full").src = hero
           ? CONFIG.heroPhoto
@@ -6530,9 +6513,9 @@
           ? CONFIG.child + "’s portrait"
           : CONFIG.child +
             " at " +
-            (photoIndex + 1) +
+            photoIndex +
             " month" +
-            (photoIndex ? "s" : "");
+            (photoIndex === 1 ? "" : "s");
         const count = CONFIG.photos.filter(Boolean).length;
         $("#photo-previous").disabled = $("#photo-next").disabled =
           hero || count < 2;
@@ -7213,7 +7196,7 @@
           image.alt =
             slot === "hero"
               ? "Top portrait preview"
-              : "Month " + (Number(slot) + 1) + " photo preview";
+              : "Month " + Number(slot) + " photo preview";
           image.loading = "lazy";
           target.append(image);
         } else if (slot === "hero") {
@@ -7234,7 +7217,7 @@
           const title = el(
             "h3",
             "",
-            slot === "hero" ? "Top portrait" : "Month " + (Number(slot) + 1),
+            slot === "hero" ? "Top portrait" : "Month " + Number(slot),
           );
           title.id = "edit-photo-title-" + slot;
           const preview = el("div", "edit-photo-preview");
@@ -7250,7 +7233,7 @@
             "Upload " +
               (slot === "hero"
                 ? "top portrait"
-                : "month " + (Number(slot) + 1) + " photo"),
+                : "month " + Number(slot) + " photo"),
           );
           label.htmlFor = file.id;
           label.append(file);
@@ -7262,7 +7245,7 @@
             "Remove " +
               (slot === "hero"
                 ? "top portrait"
-                : "month " + (Number(slot) + 1) + " photo"),
+                : "month " + Number(slot) + " photo"),
           );
           remove.addEventListener("click", () => {
             setPhotoValue(slot, "");
@@ -7299,7 +7282,7 @@
             caption.placeholder = "Optional caption";
             caption.setAttribute(
               "aria-label",
-              "Month " + (Number(slot) + 1) + " caption",
+              "Month " + Number(slot) + " caption",
             );
             card.append(captionLabel, caption);
           }

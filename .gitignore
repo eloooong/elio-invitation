@@ -10,3 +10,6 @@ HOST-ACCESS.txt
 paper-cut-preview/index.html
 paper-cut-preview/review/
 paper-cut-preview/.impeccable/
+
+.vercel
+.env*
